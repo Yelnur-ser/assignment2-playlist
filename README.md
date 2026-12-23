@@ -18,10 +18,10 @@ java -cp out LabTests
 
 ### Screenshots
 **Main output:**
-![Main Output](screenshots/main.png)
+![Main Output](docs/screenshots/main.png)
 
 **LabTests output (all checks passing):**
-![LabTests Output](screenshots/tests.png)
+![LabTests Output](docs/screenshots/tests.png)
 
 ## 3. Design questions & debugging
 
