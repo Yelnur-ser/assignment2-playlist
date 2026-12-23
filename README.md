@@ -5,65 +5,7 @@ This program implements the core model of a music application using three Java c
 
 ### UML Class Diagram
 
-```mermaid
-classDiagram
-    class Artist {
-        -final String name
-        -final String genre
-        -final int debutYear
-        +Artist(String name, String genre, int debutYear)
-        +getName() String
-        +getGenre() String
-        +getDebutYear() int
-        +isActiveIn(int year) boolean
-        +toString() String
-    }
-
-    class Song {
-        -final String title
-        -final Artist artist
-        -final int seconds
-        -int plays
-        -int likes
-        +Song(String title, Artist artist, int seconds)
-        +getTitle() String
-        +getArtist() Artist
-        +getSeconds() int
-        +getPlays() int
-        +getLikes() int
-        +play() void
-        +like() boolean
-        +likeRate() double
-        +duration() String
-        +toString() String
-    }
-
-    class Playlist {
-        -final String name
-        -final Song[] songs
-        -int count
-        +Playlist(String name, int capacity)
-        +getName() String
-        +getCount() int
-        +getCapacity() int
-        +add(Song s) boolean
-        +get(int index) Song
-        +remove(int index) Song
-        +moveUp(int index) boolean
-        +playAll() void
-        +totalSeconds() int
-        +mostPlayed() Song
-        +getSongs() Song[]
-        +toString() String
-        +printReport() void
-    }
-
-    Playlist "0..*" o-- "0..*" Song : aggregation
-    Song "0..*" --> "1" Artist : association
-```
-
-> If your teacher requires a static image file, save a screenshot/export of this diagram as `docs/classes.png`:
-> `![UML Class Diagram](docs/classes.png)`
+![UML Class Diagram](docs/classes.png)`
 
 ## 2. How to compile and run
 Requires Java 17 or newer. Run the following commands from the repository root:
@@ -93,4 +35,4 @@ Aggregation represents a "has-a" relationship where the contained objects have a
 In `Song.likeRate()`, dividing `likes / plays` initially used integer division, which returned `0.0` whenever `likes < plays`. I fixed this by casting the numerator to `double`: `(double) likes / plays` (and returning `0.0` when `plays == 0`).
 
 ## 4. AI use
-AI (Gemini) was used only to generate the UML class diagram based on the assignment specification. No AI-generated Java source code was used, and AI code completion in the IDE was turned off.
+AI was used to generate the UML class diagram based on the assignment specification.
